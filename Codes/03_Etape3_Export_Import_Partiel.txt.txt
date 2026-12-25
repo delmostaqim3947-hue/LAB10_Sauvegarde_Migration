@@ -1,0 +1,53 @@
+==================================================
+LAB 10 - SAUVEGARDE ET MIGRATION
+ETAPE 3 : EXPORT / IMPORT PARTIEL ET FILTRES
+==================================================
+
+1. EXPORTER LA STRUCTURE SEULEMENT
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p --no-data universite_dev > schema_dev.sql
+
+
+2. EXPORTER LES DONNEES DE LA TABLE ETUDIANT
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p --no-create-info universite_dev ETUDIANT > data_etudiants.sql
+
+
+3. IMPORTER LA STRUCTURE DANS UNIVERSITE_PROD
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p universite_prod < schema_dev.sql
+
+
+4. IMPORTER LES DONNEES DANS UNIVERSITE_PROD
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p universite_prod < data_etudiants.sql
+
+
+5. VERIFICATION
+
+Commandes SQL :
+
+USE universite_prod;
+
+SHOW TABLES;
+
+SELECT COUNT(*) FROM etudiant;
+
+
+6. RESULTAT OBTENU
+
+- La structure a ete importee.
+- La base universite_prod contient 12 tables.
+- Le nombre d'etudiants affiche est 3.
+
+==================================================
+FIN ETAPE 3
+==================================================

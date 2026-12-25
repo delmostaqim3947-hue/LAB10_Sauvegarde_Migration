@@ -1,0 +1,105 @@
+==================================================
+LAB 10 - SAUVEGARDE ET MIGRATION
+ETAPE 7 : MIGRATION WIZARD AVEC MYSQL WORKBENCH
+==================================================
+
+1. OUVRIR MIGRATION WIZARD
+
+MySQL Workbench :
+Database > Migration Wizard > Start Migration
+
+
+2. CONFIGURATION SOURCE
+
+Database System : MySQL
+Connection Method : Standard TCP/IP
+Hostname : localhost
+Port : 3306
+Username : root
+
+Schema source : universite_dev
+
+
+3. SELECTION DES OBJETS
+
+Source Objects :
+- Tables
+- Views
+
+Les objets de la base universite_dev
+ont ete selectionnes.
+
+
+4. CONFIGURATION TARGET
+
+Target Database : universite_prod
+
+Le nom du schema cible a ete modifie
+de universite_dev vers universite_prod.
+
+
+5. TARGET CREATION OPTIONS
+
+- Create Script File
+- Connect to Target Database
+- Perform Checks in Target
+- Create Schemas and Objects
+
+
+6. DATA TRANSFER SETUP
+
+Data Copy Method :
+Online copy of table data to target RDBMS
+
+Worker Tasks : 2
+
+
+7. BULK DATA TRANSFER
+
+Nombre total de lignes detectees : 13
+Nombre de tables a copier : 11
+
+Resultats :
+
+- clients_lab7 : 1 ligne copiee
+- commandes_erreurs_lab7 : 1 ligne copiee
+- commandes_lab7 : 1 ligne copiee
+- comptes_lab7 : 2 lignes copiees
+- cours : 2 lignes copiees
+- enseignement : 0 ligne
+- etudiant : ECHEC (0 ligne sur 3)
+- inscription : 0 ligne
+- inscriptions_csv : erreur signalee
+- professeur : 2 lignes copiees
+- stock_lab7 : 1 ligne copiee
+
+
+8. PROBLEMES RENCONTRES
+
+Erreur 1 :
+
+Duplicate entry '1' for key 'etudiant.PRIMARY'
+
+Cause :
+La valeur id = 1 existe deja dans la table cible etudiant.
+
+
+Erreur 2 :
+
+Table 'universite_prod.inscriptions_csv' doesn't exist
+
+Cause :
+La table inscriptions_csv n'existe pas dans la base cible.
+
+
+9. RESULTAT FINAL
+
+- 10 tables sur 11 ont ete indiquees comme
+  entierement copiees dans le rapport.
+- La copie de la table etudiant a echoue.
+- Des erreurs ont ete signalees pendant le transfert.
+- La migration a ete executee partiellement.
+
+==================================================
+FIN ETAPE 7
+==================================================

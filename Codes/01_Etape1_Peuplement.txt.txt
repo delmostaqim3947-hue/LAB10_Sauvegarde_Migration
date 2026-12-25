@@ -1,0 +1,48 @@
+==================================================
+LAB 10 - SAUVEGARDE ET MIGRATION
+ETAPE 1 : PEUPLEMENT DES BASES DE DONNEES
+==================================================
+
+1. EXPORTER LA BASE UNIVERSITE
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p --routines --triggers --events universite > universite_dev_seed.sql
+
+
+2. IMPORTER DANS UNIVERSITE_DEV
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p universite_dev < universite_dev_seed.sql
+
+
+3. VERIFICATION
+
+Commandes SQL :
+
+USE universite_dev;
+
+SHOW TABLES;
+
+
+4. RESULTAT OBTENU
+
+La base universite_dev contient 12 tables.
+
+- clients_lab7
+- commandes_erreurs_lab7
+- commandes_lab7
+- comptes_lab7
+- cours
+- enseignement
+- etudiant
+- inscription
+- professeur
+- stock_lab7
+- vue_etudiant_cours
+- vue_notes_moyennes
+
+==================================================
+FIN ETAPE 1
+==================================================

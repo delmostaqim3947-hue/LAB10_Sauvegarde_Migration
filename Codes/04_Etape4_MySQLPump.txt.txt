@@ -1,0 +1,54 @@
+==================================================
+LAB 10 - SAUVEGARDE ET MIGRATION
+ETAPE 4 : SAUVEGARDE PARALLELE AVEC MYSQLPUMP
+==================================================
+
+1. VERIFIER LA DISPONIBILITE DE MYSQLPUMP
+
+Commande CMD :
+
+dir "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqlpump.exe"
+
+
+2. EXPORTER LA BASE UNIVERSITE_DEV
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqlpump.exe" -u root -p --default-parallelism=4 universite_dev > universite_dev_pump.sql
+
+
+3. VERIFIER LE FICHIER CREE
+
+Commande CMD :
+
+dir universite_dev_pump.sql
+
+
+4. VERIFIER LE NOM DE LA BASE DE DONNEES
+
+Commande CMD :
+
+findstr /i /n /c:"CREATE DATABASE" universite_dev_pump.sql
+
+findstr /i /n /c:"USE " universite_dev_pump.sql
+
+
+5. RESULTAT OBTENU
+
+- mysqlpump est disponible.
+- L'exportation a ete terminee avec succes.
+- La base exportee est universite_dev.
+- Le fichier universite_dev_pump.sql a ete cree.
+- L'outil mysqlpump affiche un avertissement indiquant
+  qu'il est obsolete (deprecated).
+
+
+6. REMARQUE
+
+L'importation dans universite_prod n'a pas ete executee,
+car le fichier contient des instructions CREATE DATABASE
+et USE qui pointent vers universite_dev.
+
+==================================================
+FIN ETAPE 4
+==================================================

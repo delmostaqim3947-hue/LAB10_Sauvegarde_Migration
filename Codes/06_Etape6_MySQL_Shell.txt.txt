@@ -1,0 +1,60 @@
+==================================================
+LAB 10 - SAUVEGARDE ET MIGRATION
+ETAPE 6 : CLONAGE ET MIGRATION AVEC MYSQL SHELL
+==================================================
+
+1. VERIFIER MYSQL SHELL
+
+Commande CMD :
+
+where mysqlsh
+
+mysqlsh --version
+
+
+2. OUVRIR MYSQL SHELL
+
+Commande CMD :
+
+mysqlsh
+
+
+3. SE CONNECTER AU SERVEUR MYSQL
+
+Commande MySQL Shell :
+
+\connect root@localhost
+
+
+4. VERIFIER LA COMMANDE DE CLONAGE
+
+Commande MySQL Shell (JS) :
+
+dba.help('cloneDatabase')
+
+
+5. QUITTER MYSQL SHELL
+
+Commande MySQL Shell :
+
+\quit
+
+
+6. RESULTAT OBTENU
+
+- MySQL Shell version 8.0.46 est installe.
+- La connexion au serveur localhost a reussi.
+- La commande dba.help('cloneDatabase') a ete testee.
+- Le message suivant est apparu :
+
+Dba.help: Unable to find help for 'Dba.cloneDatabase'
+
+REMARQUE :
+
+Le clonage n'a pas ete effectue, car la commande
+cloneDatabase n'a pas ete reconnue par MySQL Shell.
+
+
+==================================================
+FIN ETAPE 6
+==================================================

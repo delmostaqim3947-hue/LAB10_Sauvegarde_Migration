@@ -1,0 +1,39 @@
+==================================================
+LAB 10 - SAUVEGARDE ET MIGRATION
+ETAPE 2 : EXPORT / IMPORT COMPLET AVEC MYSQLDUMP
+==================================================
+
+1. EXPORT COMPLET DE UNIVERSITE_DEV
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe" -u root -p --routines --triggers --events --single-transaction universite_dev > universite_dev_full.sql
+
+
+2. IMPORT DANS UNIVERSITE_PROD
+
+Commande CMD :
+
+"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p universite_prod < universite_dev_full.sql
+
+
+3. VERIFICATION
+
+Commandes SQL :
+
+USE universite_prod;
+
+SHOW TABLES;
+
+
+4. RESULTAT OBTENU
+
+L'importation a ete effectuee avec succes.
+
+La base universite_prod contient 12 tables.
+
+Les tables ont ete verifiees avec SHOW TABLES.
+
+==================================================
+FIN ETAPE 2
+==================================================
